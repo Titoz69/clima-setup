@@ -4,10 +4,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       - uses: esphome/build-action@v6
         with:
           yaml-file: ac-salotto.yaml
-      - uses: actions/upload-artifact@v3
+      - uses: actions/upload-artifact@v4
         with:
+          name: firmware
           path: .esphome/build/ac-salotto/.pioenvs/ac-salotto/firmware.bin
